@@ -16,8 +16,8 @@ app.post('/pundit', async (req, res) => {
       },
       body: JSON.stringify(req.body)
     });
-    const data = await response.json();
-    res.json(data);
+    const text = await response.text();
+    res.status(response.status).send(text);
   } catch(err) {
     res.status(500).json({ error: err.message });
   }
